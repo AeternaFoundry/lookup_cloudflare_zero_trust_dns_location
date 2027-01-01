@@ -34,6 +34,10 @@ output "zero_trust_dns_location_lookup_endpoints" {
   description = "Map of endpoints values across all zero_trust_dns_location_lookup, keyed the same as var.zero_trust_dns_location_lookup except keys with no endpoints are omitted"
   value       = { for k, v in data.cloudflare_zero_trust_dns_location.zero_trust_dns_location_lookup : k => v.endpoints if v.endpoints != null && length(v.endpoints) > 0 }
 }
+output "zero_trust_dns_location_lookup_filter" {
+  description = "Map of filter values across all zero_trust_dns_location_lookup, keyed the same as var.zero_trust_dns_location_lookup except keys with no filter are omitted"
+  value       = { for k, v in data.cloudflare_zero_trust_dns_location.zero_trust_dns_location_lookup : k => v.filter if v.filter != null && length(v.filter) > 0 }
+}
 output "zero_trust_dns_location_lookup_ip" {
   description = "Map of ip values across all zero_trust_dns_location_lookup, keyed the same as var.zero_trust_dns_location_lookup except keys with no ip are omitted"
   value       = { for k, v in data.cloudflare_zero_trust_dns_location.zero_trust_dns_location_lookup : k => v.ip if v.ip != null && length(v.ip) > 0 }
